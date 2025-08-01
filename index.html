@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Event Scheduler</h1>
+    </header>
+    <main>
+        <section id="calendar">
+            <h2>Calendar</h2>
+            <div id="days-of-week">
+                <!-- Days of the week will be dynamically generated -->
+            </div>
+            <div id="calendar-grid">
+                <!-- Calendar grid will be dynamically generated -->
+            </div>
+        </section>
+        <section id="reminders">
+            <h2>Reminders</h2>
+            <form id="reminder-form">
+                <input type="text" id="event-title" placeholder="Event Title" required>
+                <input type="date" id="event-date" required>
+                <button type="submit">Add Reminder</button>
+            </form>
+            <ul id="reminder-list">
+                <!-- Reminders will be dynamically added here -->
+            </ul>
+        </section>
+        <div id="event-modal" class="modal">
+            <div class="modal-content">
+                <span id="close-modal" class="close">&times;</span>
+                <h3>Events for <span id="modal-date"></span></h3>
+                <ul id="modal-event-list">
+                    <!-- Events for the selected date will be dynamically added here -->
+                </ul>
+            </div>
+        </div>
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <span id="close-edit-modal" class="close">&times;</span>
+                <h3>Edit Reminder</h3>
+                <form id="edit-reminder-form">
+                    <input type="text" id="edit-event-title" placeholder="Event Title" required>
+                    <input type="date" id="edit-event-date" required>
+                    <button type="submit">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

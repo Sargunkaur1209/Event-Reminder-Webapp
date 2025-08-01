@@ -1,0 +1,286 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Softer background color */
+    color: #333; /* Darker text for better readability */
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 1.5rem 0; /* Increase padding for a more spacious look */
+    font-size: 1.8rem; /* Larger font size for the header */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+}
+
+main {
+    display: flex;
+    justify-content: space-around;
+    padding: 2rem;
+    gap: 2rem; /* Add spacing between calendar and reminders */
+}
+
+#calendar, #reminders {
+    width: 45%;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px; /* Smooth rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Stronger shadow for depth */
+}
+
+#calendar h2, #reminders h2 {
+    text-align: center;
+    color: #4CAF50; /* Match the header color */
+    margin-bottom: 1rem;
+}
+
+#days-of-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+    color: #555; /* Softer text color */
+}
+
+#days-of-week div {
+    padding: 0.5rem;
+    background: #e8e8e8;
+    border-radius: 6px;
+}
+
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px; /* Increase spacing between cells */
+    margin-top: 1rem;
+}
+
+#calendar-grid div {
+    padding: 1rem;
+    text-align: center;
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 1rem; /* Slightly larger font size */
+    cursor: pointer;
+}
+
+#calendar-grid div:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#calendar-grid .empty-cell {
+    background: transparent;
+    pointer-events: none;
+}
+
+#calendar-grid .event-date {
+    background: #4CAF50;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #388E3C;
+    border-radius: 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#calendar-grid .event-date:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#reminder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#reminder-form input, #reminder-form button {
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#reminder-form button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#reminder-form button:hover {
+    background-color: #45a049;
+}
+
+#reminder-list {
+    margin-top: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+#reminder-list li {
+    display: flex;
+    justify-content: space-between; /* Align buttons to the right */
+    align-items: center;
+    background: #f9f9f9;
+    padding: 0.8rem;
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#reminder-list button {
+    margin-left: 10px;
+    padding: 0.5rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+#reminder-list .edit-btn {
+    background-color: #FFC107;
+    color: white;
+}
+
+#reminder-list .edit-btn:hover {
+    background-color: #FFA000;
+}
+
+#reminder-list .delete-btn {
+    background-color: #F44336;
+    color: white;
+}
+
+#reminder-list .delete-btn:hover {
+    background-color: #D32F2F;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 40%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content h3 {
+    text-align: center;
+    color: #4CAF50;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-content input, .modal-content button {
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal-content button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content button:hover {
+    background-color: #45a049;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+#edit-modal .modal-content {
+    width: 40%; /* Smaller modal for editing */
+    background-color: #f9f9f9; /* Light background for better contrast */
+    padding: 30px; /* Add more padding for a spacious look */
+    border-radius: 10px; /* Smooth rounded corners */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Stronger shadow for depth */
+    animation: fadeIn 0.3s ease-in-out; /* Add a fade-in animation */
+}
+
+#edit-modal h3 {
+    text-align: center; /* Center the heading */
+    color: #333; /* Darker text for better readability */
+    margin-bottom: 20px; /* Add spacing below the heading */
+}
+
+#edit-reminder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Add spacing between form elements */
+}
+
+#edit-reminder-form input {
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle inner shadow */
+}
+
+#edit-reminder-form button {
+    padding: 0.8rem;
+    font-size: 1rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#edit-reminder-form button:hover {
+    background-color: #45a049; /* Slightly darker green on hover */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
